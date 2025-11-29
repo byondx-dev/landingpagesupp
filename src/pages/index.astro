@@ -1,11 +1,336 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTASection from '../components/CTASection.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const services = [
+  {
+    title: 'Netzwerk',
+    description: 'Sichere, stabile und moderne Netze – inkl. Firewall, WLAN und laufendem Monitoring.',
+    points: ['Störungsfreie Verbindung & hohe Stabilität', 'Professionelle Firewall-Konzepte', 'Sicheres WLAN für Büro & Gäste', 'Schnelle Fehlerdiagnose & Monitoring'],
+  },
+  {
+    title: 'Daten & Backup',
+    description: 'Automatisiertes Backup für alle Daten – geschützt vor Ausfällen und Ransomware.',
+    points: ['Vollautomatische Datensicherung', 'Schnelle Wiederherstellung im Notfall', 'DSGVO-konforme Abläufe', 'Schutz vor Datenverlust'],
+  },
+  {
+    title: 'Microsoft 365 / Modern Workplace',
+    description: 'Migration, Teams, Exchange, SharePoint und Sicherheit – komplett eingerichtet.',
+    points: ['Migration zu Microsoft 365', 'Teams & Modern Workplace', 'Exchange, SharePoint, Intune', 'Backup & Compliance-Konzepte'],
+  },
+  {
+    title: 'Windows-Serverumgebungen',
+    description: 'Fertige virtuelle Server-Umgebungen – startklar für Ihre Fachanwendungen.',
+    points: ['Sofort einsatzbereit', 'Flexibel & skalierbar', 'Automatische Updates & Monitoring', 'Hohe Verfügbarkeit'],
+  },
+  {
+    title: 'Administration aller Geräte',
+    description: 'Wir übernehmen die komplette technische Verantwortung für Ihre Geräte.',
+    points: ['Telefonanlagen & VoIP', 'Router, Switches, Access Points', 'Endgeräte & Peripherie', 'Proaktive Wartung & Support'],
+  },
+];
+
+const reasons = [
+  {
+    title: 'Planbare Betreuung',
+    text: 'Klare SLAs, feste Ansprechpartner und verständliche Roadmaps statt unklarer Tickets.',
+  },
+  {
+    title: 'Security by Design',
+    text: 'Härtung, Backups, Monitoring und Compliance sind von Beginn an eingeplant.',
+  },
+  {
+    title: 'Schneller Start',
+    text: 'Kick-off, Bestandsaufnahme und Maßnahmenplan – projektfertig in wenigen Tagen.',
+  },
+  {
+    title: 'Transparente Kosten',
+    text: 'Faire Pakete, keine Überraschungen. Sie kennen Aufwand, Laufzeiten und Prioritäten.',
+  },
+];
+
+const serverBenefits = [
+  'Fertige virtuelle Server-Umgebung, maßgeschneidert für Ihre Anwendungen',
+  'Ideal für Software, die nur auf Servern läuft – ohne eigene Hardware',
+  'Sofort einsatzbereit, skalierbar für mehrere Standorte oder Homeoffice',
+  'Automatische Updates, Sicherheit, Monitoring und aktuelle Patches',
+  'Hohe Verfügbarkeit und zuverlässige Performance inklusive Workflows im Hintergrund',
+];
+
+const m365Items = [
+  'Migration zu Microsoft 365 inkl. Daten- und E-Mail-Umzug',
+  'Modern Workplace & Teams: Kommunikation, Zusammenarbeit, Telefonie',
+  'Exchange Online Verwaltung & Postfachrichtlinien',
+  'Digitale Dateiverwaltung mit SharePoint und Berechtigungskonzepten',
+  'Sicherheits- & Compliance-Konzepte, Identitäts- & Geräteverwaltung (Intune)',
+  'Backup/Recovery für Microsoft 365, Schulungen & Workshops',
+];
+
+const backupItems = [
+  'Vollautomatische Datensicherung nach Best Practices',
+  'Schnelle Wiederherstellung im Notfall durch klare Prozesse',
+  'DSGVO-konforme Speicherung mit verschlüsselter Übertragung',
+  'Schutz vor Ransomware, Hardwaredefekten und Bedienfehlern',
+];
+
+const networkItems = [
+  'Störungsfreie Verbindung mit professionellem Netzwerkdesign',
+  'Firewall-Konzepte und Segmentierung für mehr Sicherheit',
+  'Sicheres WLAN für Büro und Gäste – sauber getrennt',
+  'Monitoring und schnelle Fehlerdiagnose bei Bedarf 24/7',
+];
+
+const deviceItems = [
+  'Wir übernehmen die komplette technische Verantwortung für Ihre Geräte – damit Sie sich auf Ihr Geschäft konzentrieren können.',
+  'Telefonanlagen, VoIP-Systeme, Drucker & Scanner, Access Points',
+  'Router & Switches, Endgeräte (Laptops, PCs, Smartphones), Peripheriegeräte',
+  'Proaktive Wartung, Patches und klare Dokumentation',
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Ihr IT-Dienstleister | Netzwerk, Backup, Microsoft 365 & Geräteverwaltung"
+  description="Ihr IT-Dienstleister für stabile Netzwerke, sichere Daten, Microsoft 365, Windows-Server und Geräteverwaltung. Proaktive Betreuung und klare Kommunikation."
+>
+  <Hero />
+
+  <section id="intro" class="py-14 md:py-16">
+    <div class="container grid gap-8 md:grid-cols-[1.2fr,0.8fr] md:items-center">
+      <div class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Überblick</div>
+        <h2 class="text-3xl font-semibold text-ink md:text-4xl">Ein Partner für Ihre gesamte IT-Landschaft.</h2>
+        <p class="text-base text-slate-600 md:text-lg">
+          Wir kombinieren Planung, Betrieb, Sicherheit und Support in einem schlanken Servicepaket. Sie erhalten eine
+          robuste IT, die dokumentiert, überwacht und weiterentwickelt wird – ohne Fachchinesisch.
+        </p>
+        <div class="flex flex-wrap gap-3 text-sm text-slate-700">
+          <span class="rounded-full bg-brand-50 px-4 py-2 text-brand-700">Individuelle Onboarding-Checkliste</span>
+          <span class="rounded-full bg-brand-50 px-4 py-2 text-brand-700">Regelmäßige Gesundheitschecks</span>
+          <span class="rounded-full bg-brand-50 px-4 py-2 text-brand-700">Dokumentation für Ihr Team</span>
+        </div>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(78,127,207,0.08),transparent_50%),radial-gradient(circle_at_80%_10%,rgba(51,95,179,0.12),transparent_35%)]"></div>
+        <div class="relative space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Service-Fahrplan</div>
+          <div class="space-y-3 text-sm text-slate-700">
+            <div class="flex items-start gap-3">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <div><strong>Analyse & Prioritäten</strong><div class="text-slate-600">Wir erfassen Ihre Umgebung, Risiken und gewünschte Ergebnisse.</div></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <div><strong>Umsetzung & Absicherung</strong><div class="text-slate-600">Netzwerk, Daten, M365 und Server werden stabilisiert und dokumentiert.</div></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <div><strong>Monitoring & Weiterentwicklung</strong><div class="text-slate-600">Wir überwachen, patchen und berichten regelmäßig.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen" class="py-14 md:py-16">
+    <div class="container space-y-10">
+      <SectionHeader
+        eyebrow="Leistungsübersicht"
+        title="Die wichtigsten IT-Bausteine – aus einer Hand umgesetzt."
+        text="Wir kümmern uns um alles, was Ihre IT sicher und produktiv macht: Netzwerke, Daten, Microsoft 365, Server und die Verwaltung aller Geräte."
+      />
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => (
+          <ServiceCard {...service} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="warum" class="py-14 md:py-16">
+    <div class="container space-y-10">
+      <SectionHeader
+        eyebrow="Warum wir?"
+        title="Sie bekommen einen Partner, der Verantwortung übernimmt."
+        text="Wir halten Ihre Umgebung lauffähig, dokumentieren sauber und sprechen Klartext. So wissen Sie jederzeit, wie es um Ihre IT steht."
+      />
+      <div class="grid gap-6 md:grid-cols-2">
+        {reasons.map(({ title, text }) => (
+          <div class="rounded-2xl border border-brand-100 bg-white/80 p-6 shadow-soft">
+            <h3 class="text-xl font-semibold text-ink">{title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="server" class="py-14 md:py-16">
+    <div class="container grid gap-10 md:grid-cols-[1.1fr,0.9fr] md:items-center">
+      <div class="space-y-5">
+        <SectionHeader
+          eyebrow="Windows-Serverumgebungen"
+          title="Fertige virtuelle Server-Umgebungen – startklar ohne lange Einrichtung."
+          text="Sie erhalten eine maßgeschneiderte Server-Lösung für Ihre Fachanwendungen. Flexibel, skalierbar und vollständig betreut."
+        />
+        <ul class="grid gap-3">
+          {serverBenefits.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-slate-700">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(78,127,207,0.12),transparent_55%),radial-gradient(circle_at_80%_20%,rgba(52,95,179,0.1),transparent_45%)]"></div>
+        <div class="relative space-y-4">
+          <img src="/images/server-abstract.svg" alt="Server Illustration" class="h-32 w-full rounded-2xl bg-brand-50 object-cover p-4" />
+          <div class="rounded-2xl bg-brand-50/60 p-4 text-sm text-slate-700">
+            <div class="font-semibold text-ink">Einfach, flexibel, effizient.</div>
+            <p class="mt-2">
+              Wir richten die Umgebung betriebsbereit ein, übernehmen Updates, Sicherheit und Monitoring.
+              Sie schließen an und legen los – ohne eigene Hardware oder IT-Abteilung.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="m365" class="py-14 md:py-16">
+    <div class="container grid gap-10 md:grid-cols-2 md:items-center">
+      <div class="order-2 space-y-5 md:order-1">
+        <SectionHeader
+          eyebrow="Microsoft 365"
+          title="Modern Workplace mit Teams, Exchange, SharePoint & Intune."
+          text="Wir begleiten Sie von der Migration über die Sicherheit bis zu Schulungen. Alles sauber verwaltet und dokumentiert."
+        />
+        <ul class="grid gap-3">
+          {m365Items.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-slate-700">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="order-1 relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card md:order-2">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(167,197,233,0.2),transparent_45%),radial-gradient(circle_at_80%_0%,rgba(51,95,179,0.12),transparent_40%)]"></div>
+        <div class="relative space-y-4">
+          <img src="/images/m365-abstract.svg" alt="Microsoft 365 Illustration" class="h-32 w-full rounded-2xl bg-brand-50 object-cover p-4" />
+          <div class="rounded-2xl bg-white p-4 text-sm text-slate-700 shadow-soft">
+            <div class="font-semibold text-ink">Sicher & compliant</div>
+            <p class="mt-2">
+              Multi-Faktor-Authentifizierung, Conditional Access, Geräteverwaltung mit Intune und Backup-Konzepte sichern Ihren Modern Workplace ab.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="backup" class="py-14 md:py-16">
+    <div class="container grid gap-10 md:grid-cols-[0.9fr,1.1fr] md:items-center">
+      <div class="space-y-5">
+        <SectionHeader
+          eyebrow="Backup & Daten"
+          title="Automatisiertes Backup, 100% Sicherung aller Daten."
+          text="Wir schützen Ihre Daten vor Verlust, Ausfällen und Angriffen – mit klaren Wiederherstellungsplänen."
+        />
+        <ul class="grid gap-3">
+          {backupItems.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-slate-700">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(78,127,207,0.1),transparent_45%),radial-gradient(circle_at_70%_80%,rgba(52,95,179,0.08),transparent_40%)]"></div>
+        <div class="relative space-y-4">
+          <img src="/images/backup-abstract.svg" alt="Backup Illustration" class="h-32 w-full rounded-2xl bg-brand-50 object-cover p-4" />
+          <div class="rounded-2xl bg-brand-50/70 p-4 text-sm text-slate-700">
+            <div class="font-semibold text-ink">Backup-Transparenz</div>
+            <p class="mt-2">
+              Wir überwachen Sicherungsfenster, testen Wiederherstellungen und dokumentieren jedes Backup – verständlich für Ihr Team.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="netzwerk" class="py-14 md:py-16">
+    <div class="container grid gap-10 md:grid-cols-2 md:items-center">
+      <div class="space-y-5">
+        <SectionHeader
+          eyebrow="Netzwerk"
+          title="Sichere, stabile und moderne Netzwerkinfrastrukturen."
+          text="Wir planen, segmentieren und überwachen Ihr Netzwerk – inklusive Firewalls, WLAN und schneller Fehlerdiagnose."
+        />
+        <ul class="grid gap-3">
+          {networkItems.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-slate-700">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(78,127,207,0.16),transparent_42%),radial-gradient(circle_at_90%_10%,rgba(52,95,179,0.08),transparent_35%)]"></div>
+        <div class="relative space-y-4">
+          <img src="/images/network-abstract.svg" alt="Netzwerk Illustration" class="h-32 w-full rounded-2xl bg-brand-50 object-cover p-4" />
+          <div class="rounded-2xl bg-white p-4 text-sm text-slate-700 shadow-soft">
+            <div class="font-semibold text-ink">Sicheres WLAN & Firewalls</div>
+            <p class="mt-2">
+              Gäste- und Unternehmensnetz sauber getrennt, Firewall-Regeln nach Best Practice, Monitoring für Performance und Sicherheit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="geraete" class="py-14 md:py-16">
+    <div class="container grid gap-10 md:grid-cols-[1.1fr,0.9fr] md:items-center">
+      <div class="space-y-5">
+        <SectionHeader
+          eyebrow="Geräteverwaltung"
+          title="Administration aller Geräte."
+          text="Wir übernehmen die komplette technische Verantwortung für Ihre Geräte – damit Sie sich auf Ihr Geschäft konzentrieren können."
+        />
+        <ul class="grid gap-3">
+          {deviceItems.map((item) => (
+            <li class="flex items-start gap-3 text-sm text-slate-700">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-500"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-brand-100 bg-white/90 p-6 shadow-card">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(78,127,207,0.12),transparent_50%),radial-gradient(circle_at_85%_15%,rgba(52,95,179,0.08),transparent_40%)]"></div>
+        <div class="relative space-y-4">
+          <img src="/images/devices-abstract.svg" alt="Geräte Illustration" class="h-32 w-full rounded-2xl bg-brand-50 object-cover p-4" />
+          <div class="rounded-2xl bg-brand-50/70 p-4 text-sm text-slate-700">
+            <div class="font-semibold text-ink">Alles dokumentiert</div>
+            <p class="mt-2">
+              Inventar, Zugänge, Wartungsfenster und Patches sind dokumentiert. Sie erhalten klare Statusberichte und wissen, was als Nächstes ansteht.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="Wir übernehmen Verantwortung für Ihre IT."
+    text="Lassen Sie uns unverbindlich sprechen: Welche Ziele haben Sie, welche Risiken sollen verschwinden? Wir liefern einen klaren Fahrplan und setzen ihn um."
+  />
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, title, text, align = 'left' } = Astro.props as Props;
+const alignment = align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left';
+---
+
+<div class={`flex max-w-4xl flex-col gap-3 ${alignment}`}>
+  {eyebrow && <div class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{eyebrow}</div>}
+  <h2 class="text-3xl font-semibold leading-tight text-ink md:text-4xl">{title}</h2>
+  {text && <p class="text-base text-slate-600 md:text-lg">{text}</p>}
+</div>
